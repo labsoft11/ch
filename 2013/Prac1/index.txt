@@ -1,0 +1,20 @@
+index.html--
+
+<form method="post" action="NewServlet">
+            Number 1: <input type="text" name="t1"><br><br>
+            Number 2: <input type="text" name="t2"><br><br>
+            Choose an operation: 
+            <select name="t3">
+                    <option value="1">  </option>
+                    <option value="2"> Addition(+) </option>
+                    <option value="3"> Subtraction(-) </option>
+                    <option value="4"> Division(/) </option>
+                    <option value="5"> Multiplication(*) </option>
+                    <option value="6"> Modulus(%) </option>
+            </select><br>
+            <div>
+                <button type="submit"> Calculate </button>
+            </div>
+        </form>
+
+

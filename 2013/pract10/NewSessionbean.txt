@@ -1,0 +1,35 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package pack;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.SQLException;
+import javax.ejb.Stateless;
+
+
+@Stateless
+public class NewSessionBean {
+public Boolean saveReservation(String name, int age, int nop, String checkin, String checkout, String mobile) throws SQLException {
+        
+        Connection con=DriverManager.getConnection("jdbc:derby://localhost:1527/roomresv","priya","priya");
+        
+        String sql = "INSERT INTO room(name, age, nop, checkin, checkout, mobile) VALUES (?,?,?,?,?,?)";
+        
+        
+        PreparedStatement stmt=con.prepareStatement(sql);
+        stmt.setString(1, name);
+        stmt.setInt(2, age);
+        stmt.setInt(3, nop);
+        stmt.setString(4, checkin);
+        stmt.setString(5, checkout);
+        stmt.setString(6, mobile);
+        
+        int rows=stmt.executeUpdate();
+        return rows>0;
+    }
+}

@@ -1,0 +1,36 @@
+<%@page import="java.sql.ResultSet"%>
+<%@page import="java.sql.PreparedStatement"%>
+<%@page import="java.sql.DriverManager"%>
+<%@page import="java.sql.Connection"%>
+<%@page contentType="text/html" pageEncoding="UTF-8"%>
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+        <title>JSP Page</title>
+    </head>
+    <body>
+        
+        <%
+            String name = request.getParameter("name");
+            String pass = request.getParameter("pass");
+            
+            Connection con = DriverManager.getConnection("jdbc:derby://localhost:1527/employee", "root", "root");
+            String sql = "select *from employee where name=? and pass=?";
+            PreparedStatement ps = con.prepareStatement(sql);
+            
+            ps.setString(1, name);
+            ps.setString(2, pass);
+            
+            ResultSet rs = ps.executeQuery();
+            if(rs.next()) {
+                out.println("Login succcessful");
+            } else {
+                %>
+                <h2>Wrong Password! </h2>
+                <a href="login.jsp">try again</a>
+            <%}
+        %>
+        
+    </body>
+</html>

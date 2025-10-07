@@ -1,0 +1,23 @@
+
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+        <title>JSP Page</title>
+    </head>
+    <body>
+        
+        <form action="reg.jsp">
+            name : <input type="text" name="name"><br>
+            password : <input type="text" name="pass"><br>
+            Gender : Male <input type="radio" name="gender" value="male">
+            Female <input type="radio" name="gender" value="male"><br>
+            <input type="submit" value="Register">
+        </form>
+        
+        <h3>
+            Already Registered <a href="login.jsp" style="text-decoration:none;">Click here</a>
+        </h3>
+        
+    </body>
+</html>
